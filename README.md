@@ -1,76 +1,85 @@
-# Newsplex
+# Newsplex: Topological News Analytics
 
 (C) 2025 Mark M. Bailey, PhD
 
 ## About
 
-Newsplex uses topological data analysis to identify topological invariance in news discourse surrounding geopolitical events.<br>
+**Newsplex** is a research-oriented Python framework that ingests and analyzes news articles using topological data analysis (TDA) and graph-based word embeddings. It is designed to identify discursive structure, persistence patterns, and anomalies over time in public discourse.
 
-The newsaggregator class uses the NewsAPI service to download news articles that bracket a specific date (date of event in question). It tokenizes text and preprocesses it for Word2Vec fitting and eventual topological analysis.<br>
+---
 
-The newsplex class fits the preprocessed data to a Word2Vec model, reduces its dimensionality using t-distributed stochastic neighbor emebedding (tSNE), and finally computes topological features within a moving window (persistence distributions). It then calculates the Wasserstein distances between persistence distriibutions at each window. A large Wasserstein distance may indicate a topological shift in discourse - a potential signature of a significant event.
+## Key Features
 
-## References
-@incollection{gudhi:WeightedRipsComplex
-, author    = {Rapha{\"{e}}l Tinarrage and Yuichi Ike and Masatoshi Takenouchi}
-, title     = {Weighted Rips Complex}
-, publisher = {GUDHI Editorial Board}
-, edition   = {3.10.1}
-, booktitle = {GUDHI User and Reference Manual}
-, url       = {https://gudhi.inria.fr/python/3.10.1/rips_complex_user.html#weighted-rips-complex}
-, year      = {2024}
-}
+- **Automated News Collection** from [NewsAPI](https://newsapi.org)
+- **Natural Language Preprocessing** and lemmatized noun phrase extraction
+- **Temporal Graph Construction** linking co-occurring phrases
+- **Random Walk–based Word2Vec Embeddings**
+- **Persistent Homology** via GUDHI and Wasserstein metrics
+- **Entropy and Topological Divergence Visualization**
+- **Multiscale Windowed Analysis** using UMAP-reduced edge embeddings
 
-@incollection{gudhi:WassersteinDistance
-, author    = {Th{\'{e}}o Lacombe and Marc Glisse}
-, title     = {Wasserstein distance}
-, publisher = {GUDHI Editorial Board}
-, edition   = {3.10.1}
-, booktitle = {GUDHI User and Reference Manual}
-, url       = {https://gudhi.inria.fr/python/3.10.1/wasserstein_distance_user.html}
-, year      = {2024}
-}
+---
 
-@article{vanDerMaaten2008,
-  author = {van der Maaten, L.J.P. and Hinton, G.E.},
-  title = {Visualizing High-Dimensional Data Using t-SNE},
-  journal = {Journal of Machine Learning Research},
-  volume = {9},
-  pages = {2579-2605},
-  year = {2008}
-}
+## Repository Structure
+```
+├── run.py                         # Entry point for news collection or analysis
+├── newsplex.py                    # Main classes: `newsaggregator`, `newsplex`
+├── news_query.py                  # API interaction and metadata utilities
+├── hyperparameters.py             # Central config for model and analysis parameters
+├── helper_monkey.py               # Utility functions and multiprocessing helpers
+├── discursive_graph_generator.py  # Graph construction and TDA pipeline
+```
 
-@misc{vanDerMaatenTSNE,
-  author = {van der Maaten, L.J.P.},
-  title = {t-Distributed Stochastic Neighbor Embedding},
-  howpublished = {\url{https://lvdmaaten.github.io/tsne/}}
-}
+---
 
-@article{Belkina2019,
-  author = {Belkina, A. C. and Ciccolella, C. O. and Anno, R. and Halpert, R. and Spidlen, J. and Snyder-Cappione, J. E.},
-  title = {Automated optimized parameters for T-distributed stochastic neighbor embedding improve visualization and analysis of large datasets},
-  journal = {Nature Communications},
-  volume = {10},
-  number = {1},
-  pages = {1-12},
-  year = {2019},
-  doi = {10.1038/s41467-019-13055-y}
-}
+## Getting Started
+
+### 1. Install Dependencies
+
+`pip install -r requirements.txt`
+
+### 2. Run News Aggregation
+This downloads articles and builds graphs.
+
+`python run.py --date 2024-11-01 --method news --key YOUR_API_KEY`
+
+### 3. Run TDA Analysis
+Once graphs are built, run persistence and entropy computations.
+
+`python run.py --date 2024-11-01 --method analysis --threads 8`
+
+---
+
+## Configuration
+Edit `hyperparameters.py` to adjust model parameters.
+
+---
+
+## Output
+news_data/graphs/: Serialized networkx graphs
+news_data/model/: Trained Word2Vec model
+news_data/output/:
+Wasserstein distance plots
+Entropy plots
+Cross-correlation plots
+
+---
+
 ## Updates
 * 2025-01-17: Initial commit.
 
-## The Newsaggregator Class
+---
 
-* `# key_location should point to a JSON file containing the NewsAPI API key, with key value of 'key'`
-* `# event_date is a date string of format 'YYYY-MM-DD'`
-* `aggregator = newsplex.newsaggregator(key_location=key_location, filepath=output_path)`
-* `aggregator.run_query(event_date)`
-* `aggregator.generate_json()`
+## Citation
 
-## The Newsplex Class
+If you use this work, please cite:
 
-* `# Fits tSNE and calculates persistence distributions. Plots outputs.`
-* `news_results = newsplex.newsplex(filepath=output_path)`
-* `news_results.fit()`
-* `news_results.plot_embeddings()`
-* `news_results.calculate_persistences()`
+```bibtex
+@misc{bailey2025topo,
+  title   = {Detecting Narrative Shifts through Persistent Structures: A Topological Analysis of Media Discourse},
+  author  = {Mark M. Bailey, Mark I. Heiligman},
+  year    = {2025},
+  eprint  = {arXiv:xxxx.xxxxx},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SI}
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Detecting Narrative Shifts through Persistent Structures: A Topological Analysis of Media Discourse"
+version: "1.0"
+authors:
+  - family-names: Bailey
+    given-names: Mark M.
+    affiliation: "National Intelligence University"
+  - family-names: Heiligman
+    given-names: Mark I.
+    affiliation: "National Intelligence University"
+date-released: 2025-05-08
+repository-code: "https://github.com/DemetersSon83/newsplex"
+license: MIT
+type: software
+keywords:
+  - topological data analysis
+  - persistent homology
+  - natural language processing
+  - graph embeddings
+  - news analysis

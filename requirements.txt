@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+requests
+matplotlib
+networkx
+gensim
+nltk
+tqdm
+joblib
+umap-learn
+scikit-learn
+karateclub
+gudhi

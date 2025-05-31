@@ -65,5 +65,5 @@ if __name__ == '__main__':
         news_results.build_plots()
 
     else:
-         raise ValueError(f"Invalid entry encountered: {args_dict['method'}}. Acceptable values are 'news' or 'analysis.'")
+         raise ValueError(f"Invalid entry encountered: {args_dict['method']}. Acceptable values are 'news' or 'analysis.'")
     
